@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>marsX Business Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FD;--card:#fff;--navy:#2D2A5E;--ink:#3A3860;--muted:#686D8A;--blue:#3B82F6;--line:#DDE3F3;--ok:#16a34a;--er:#dc2626;--wn:#d97706;--head:'Poppins','Inter',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c30;--navy:#e6e8ff;--ink:#d5d8f0;--muted:#9aa0c0;--line:#2b3050}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.w{max-width:880px;margin:0 auto;padding:16px}h1,h2{font-family:var(--head);color:var(--navy);margin:0}h1{font-size:20px}h2{font-size:17px;margin-bottom:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button,.btn{font:600 14px var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
+button.p{background:var(--blue);border-color:var(--blue);color:#fff}button.d{color:var(--er);border-color:var(--er)}button.on{background:var(--navy);border-color:var(--navy);color:var(--bg)}button:disabled{opacity:.5}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.s{background:var(--bg);border-radius:12px;padding:12px}.s b{display:block;font:600 24px var(--head);color:var(--navy)}
+.m{color:var(--muted);font-size:13px}.err{color:var(--er);margin-top:8px}.ok{color:var(--ok)}
+.k{font-family:ui-monospace,Consolas,monospace;word-break:break-all}.r{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line)}
+.n{border:2px solid var(--wn);border-radius:12px;padding:12px;margin:10px 0}.t{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-top:1px solid var(--line)}.sc{overflow-x:auto}
+</style></head><body><div class="w">
+<div id="auth" class="c" style="max-width:420px;margin:8vh auto 0"><h1>marsX Business</h1><p class="m" id="at"></p>
+<label>Work email</label><input id="em" type="email" autocomplete="username"><label id="pl">Password</label><input id="pw" type="password" autocomplete="current-password">
+<div id="p2w" style="display:none"><label>Repeat password</label><input id="pw2" type="password" autocomplete="new-password"></div>
+<p><button class="p" id="go" style="width:100%"></button></p><div class="err" id="ae"></div></div>
+<div id="app" style="display:none"><div class="bar"><div><h1 id="nm"></h1><span class="m" id="sub"></span></div><button id="lo">Sign out</button></div>
+<div class="tabs" id="tabs"></div><div id="v"></div></div>
+<script>
+var API='https://marsx-business-api.sgursharn076.workers.dev',tok=sessionStorage.getItem('mxs')||'',me=null,inv='',tab='Overview';
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function api(m,p,b){var h={'content-type':'application/json'};if(tok)h.authorization='Bearer '+tok;return fetch(API+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(d){if(!r.ok){var e=new Error((d.error&&d.error.message)||'Error '+r.status);e.code=r.status;throw e}return d})})}
+function fd(ms){return ms?new Date(ms).toLocaleString():'never'}
+function out(){tok='';sessionStorage.removeItem('mxs');$('app').style.display='none';$('auth').style.display='block'}
+function bad(e,box){if(e.code===401&&tok){out();$('ae').textContent='Session expired. Please sign in again.'}else box.textContent=e.message}
+function mode(){inv=(location.hash.match(/invite=(mxi_[a-f0-9]+)/)||[])[1]||'';$('p2w').style.display=inv?'block':'none';$('em').parentNode.querySelector('#em').style.display=inv?'none':'block';$('em').previousElementSibling.style.display=inv?'none':'block';$('at').textContent=inv?'Welcome. Choose a password to open your dashboard (at least 10 characters).':'Sign in to manage your keys and messages.';$('pl').textContent=inv?'New password':'Password';$('go').textContent=inv?'Set password':'Sign in'}
+$('go').onclick=function(){var b=this,e=$('ae');e.textContent='';var pw=$('pw').value;if(inv&&pw!==$('pw2').value){e.textContent='Passwords do not match.';return}b.disabled=true;
+api('POST',inv?'/portal/setup':'/portal/login',inv?{invite:inv,password:pw}:{email:$('em').value,password:pw}).then(function(d){tok=d.token;sessionStorage.setItem('mxs',tok);$('pw').value=$('pw2').value='';if(inv){history.replaceState(null,'',location.pathname);inv='';mode()}start()}).catch(function(x){e.textContent=x.message}).then(function(){b.disabled=false})};
+$('pw').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+$('lo').onclick=function(){api('POST','/portal/logout',{}).catch(function(){}).then(out)};
+function start(){api('GET','/portal/me').then(function(d){me=d;$('auth').style.display='none';$('app').style.display='block';$('nm').textContent=d.name+(d.verified?' \u2714':'');$('sub').textContent=d.email;show()}).catch(function(e){out();$('ae').textContent=e.message})}
+function show(){var T=$('tabs');T.textContent='';['Overview','Send','API keys','Logs'].forEach(function(n){var b=el('button',tab===n?'on':'',n);b.onclick=function(){tab=n;show()};T.appendChild(b)});var v=$('v');v.textContent='';var c=el('div','c');v.appendChild(c);var f={Overview:ov,Send:snd,'API keys':keys,Logs:logs}[tab];f(c)}
+function ov(c){c.appendChild(el('h2','','Last 30 days'));var g=el('div','g');c.appendChild(g);var er=el('div','err');c.appendChild(er);
+api('GET','/portal/stats').then(function(d){var t={n1:0,n30:0,del:0,fail:0,blk:0};d.rows.forEach(function(r){if(r.mode!=='live')return;t.n30+=r.n30;t.n1+=r.n1||0;if(r.status==='delivered')t.del+=r.n30;else if(r.status==='blocked')t.blk+=r.n30;else t.fail+=r.n30});
+[['Last 24 hours',t.n1],['Last 30 days',t.n30],['Delivered',t.del],['Blocked by customer',t.blk],['Failed',t.fail]].forEach(function(x){var s=el('div','s');s.appendChild(el('b','',x[1]));s.appendChild(el('span','m',x[0]));g.appendChild(s)});c.appendChild(el('p','m','Live messages and OTPs only. Sandbox tests are not counted. Your limit is '+me.rate_limit+' requests per minute.'))}).catch(function(e){bad(e,er)})}
+function snd(c){c.appendChild(el('h2','','Send a message'));c.appendChild(el('p','m','Customers are addressed by their marsX UID number. Sandbox checks your request without delivering anything.'));
+var f=[['to','Customer UID number','input'],['title','Title (optional)','input'],['body','Message','textarea'],['link','Link (optional, https only)','input']],I={};f.forEach(function(x){c.appendChild(el('label','',x[1]));var i=document.createElement(x[2]);if(x[0]==='body')i.rows=4;i.maxLength=x[0]==='body'?1000:x[0]==='title'?120:x[0]==='link'?500:20;I[x[0]]=i;c.appendChild(i)});
+c.appendChild(el('label','','Mode'));var md=document.createElement('select');[['test','Sandbox (nothing is delivered)'],['live','Live (really delivers)']].forEach(function(o){var op=el('option','',o[1]);op.value=o[0];md.appendChild(op)});c.appendChild(md);
+var b=el('button','p','Send'),r=el('div','err');b.style.marginTop='14px';c.appendChild(b);c.appendChild(r);
+b.onclick=function(){var p={to:I.to.value.trim(),body:I.body.value,mode:md.value};if(I.title.value.trim())p.title=I.title.value.trim();if(I.link.value.trim())p.link=I.link.value.trim();if(md.value==='live'&&!confirm('Send this LIVE message to '+p.to+'?'))return;b.disabled=true;r.className='err';r.textContent='';
+api('POST','/portal/send',p).then(function(d){r.className='ok';r.textContent='Done: '+d.status+' ('+d.message_id+')'}).catch(function(e){bad(e,r)}).then(function(){b.disabled=false})}}
+function keys(c){c.appendChild(el('h2','','API keys'));c.appendChild(el('p','m','Use a test key while building. Keys are shown only once when created. Keep them on your server and never in a website or app.'));var top=el('div'),box=el('div'),er=el('div','err'),lst=el('div');c.appendChild(top);c.appendChild(box);c.appendChild(er);c.appendChild(lst);
+['test','live'].forEach(function(m){var b=el('button',m==='live'?'p':'','New '+m+' key');b.style.marginRight='8px';b.onclick=function(){if(m==='live'&&!confirm('Create a live key? It can send real messages to customers.'))return;b.disabled=true;er.textContent='';api('POST','/portal/keys',{mode:m}).then(function(d){box.textContent='';var n=el('div','n');n.appendChild(el('div','','Copy your key now. It will not be shown again.'));var k=el('div','k',d.api_key);k.style.margin='8px 0';n.appendChild(k);var cb=el('button','p','Copy');cb.onclick=function(){navigator.clipboard.writeText(d.api_key).then(function(){cb.textContent='Copied'})};n.appendChild(cb);box.appendChild(n);ld()}).catch(function(e){bad(e,er)}).then(function(){b.disabled=false})};top.appendChild(b)});
+function ld(){api('GET','/portal/keys').then(function(d){lst.textContent='';if(!d.keys.length)lst.appendChild(el('p','m','No keys yet.'));d.keys.forEach(function(k){var r=el('div','r'),i=el('div');i.appendChild(el('span','k',k.prefix+'...'));i.appendChild(document.createTextNode(' '));i.appendChild(el('span','t',k.mode+(k.revoked?' - revoked':'')));i.appendChild(el('div','m','created '+fd(k.created_at)+' | last used '+fd(k.last_used_at)));r.appendChild(i);if(!k.revoked){var v=el('button','d','Revoke');v.onclick=function(){if(confirm('Revoke '+k.prefix+'...? Anything using it stops working.'))api('POST','/portal/keys/'+k.id+'/revoke',{}).then(ld).catch(function(e){bad(e,er)})};r.appendChild(v)}lst.appendChild(r)})}).catch(function(e){bad(e,er)})}ld()}
+function logs(c){c.appendChild(el('h2','','Recent messages'));c.appendChild(el('p','m','Latest 50. Only delivery details are kept (never the message text) and are deleted after 90 days.'));var er=el('div','err'),sc=el('div','sc');c.appendChild(sc);c.appendChild(er);
+api('GET','/portal/messages').then(function(d){if(!d.messages.length){sc.appendChild(el('p','m','Nothing sent yet.'));return}var t=el('table'),h=el('tr');['Time','Type','To','Status','Mode'].forEach(function(x){h.appendChild(el('th','',x))});t.appendChild(h);d.messages.forEach(function(m){var r=el('tr');[fd(m.created_at),m.kind==='otp'?'OTP':'Message',m.recipient,m.status,m.mode==='test'?'sandbox':'live'].forEach(function(x){r.appendChild(el('td','',x))});t.appendChild(r)});sc.appendChild(t)}).catch(function(e){bad(e,er)})}
+addEventListener('hashchange',mode);mode();if(tok&&!inv)start();
+</script></div></body></html>
