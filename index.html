@@ -55,7 +55,7 @@ footer a{display:block;color:var(--muted);text-decoration:none;margin:6px 0}foot
 </head>
 <body>
 <header><div class="w nv"><a class="logo" href="#top" aria-label="marsX Business"><span class="mxl" role="img" aria-label="marsX"></span><small>Business</small></a>
-<div class="links"><a href="#products">Products</a><a href="#developers">Developers</a><a href="#security">Security</a><a href="#pricing">Free</a><a href="#faq">FAQ</a><a class="btn" href="#contact">Get started</a></div></div></header>
+<div class="links"><a href="#products">Products</a><a href="#developers">Developers</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn" href="#contact">Get started</a></div></div></header>
 
 <main id="top">
 <div class="w hero"><div>
@@ -106,11 +106,18 @@ footer a{display:block;color:var(--muted);text-decoration:none;margin:6px 0}foot
 <div class="c"><h3>Opt-out respected</h3><p>Customers can block a business, and blocked numbers are not delivered to.</p></div>
 </div></div></section>
 
-<section id="pricing"><div class="w"><h2>Free for every business</h2><p class="sub">marsX Business has no plans and no fees. Verified business name, API access, webhooks and delivery reports are free for every approved business.</p>
-<div class="c" style="border-color:var(--blue);max-width:560px"><h3>marsX Business</h3><div class="pr">Free</div><ul><li>Verified business name and badge</li><li>OTP and messaging API with test and live keys</li><li>Webhooks, delivery reports and dashboard</li><li>Fair-use sending limits to protect customers from spam</li></ul><a class="btn" href="#contact">Request access</a></div></div></section>
+<section id="pricing"><div class="w"><h2>Simple pricing: start free, upgrade when you need more</h2><p class="sub">Verified business name, API access, webhooks and delivery reports come with every approved business. Stay on the free plan, or move to the yearly plan when you need to send more.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+<div class="c"><h3>Free</h3><div class="pr">&#8377;0</div><ul><li>Verified business name and badge</li><li>OTP and messaging API with test and live keys</li><li>Webhooks, delivery reports and dashboard</li><li>Fair-use sending limits to protect customers from spam</li></ul><a class="btn" href="#contact">Request access</a></div>
+<div class="c" style="border-color:var(--blue)"><h3>Pay as you go</h3><div class="pr"><span id="price">&#8377;1999</span> <span class="m" style="font:400 15px var(--body)">per year</span></div><p class="m" id="pricenote" style="margin:0">Shown in your local currency.</p><ul><li>Everything in Free, with higher sending limits</li><li>One simple yearly price, no per-message charges</li><li>Sandbox testing stays free</li></ul><a class="btn" href="#contact">Get started</a></div>
+<div class="c"><h3>Enterprise</h3><div class="pr">Custom</div><p class="m" style="margin:0">Pricing based on your volume.</p><ul><li>Everything in Pay as you go</li><li>Custom sending limits for high volume</li><li>Priority support and onboarding help</li><li>A dedicated contact for your team</li></ul><a class="btn" href="#contact">Contact us</a></div>
+</div></div></section>
 
 <section class="alt" id="faq"><div class="w"><h2>Frequently asked questions</h2><br>
-<details><summary>Is marsX Business really free?</summary><p>Yes. There are no paid plans, and a verified business name costs nothing. Fair-use limits apply so the platform stays safe for customers.</p></details>
+<details><summary>Is marsX Business free?</summary><p>There is a free plan with fair-use sending limits, and a verified business name costs nothing. If you need to send more, the Pay as you go plan is a flat yearly price, shown in your local currency (for example &#8377;1999 per year in India and $10.99 per year in the US).</p></details>
+<details><summary>What is the Enterprise plan?</summary><p>Enterprise is for businesses that send at high volume or need custom limits and extra support. Pricing is based on your needs. Use the contact form and tell us roughly how many messages you expect to send.</p></details>
+<details><summary>How does pay as you go work?</summary><p>It is one flat yearly price (for example &#8377;1999 per year in India and $10.99 per year in the US) with higher sending limits than the free plan. There are no per-message charges. Sandbox tests are always free.</p></details>
+
 <details><summary>Who can use marsX Business?</summary><p>Registered businesses only. Personal accounts cannot access the Business API.</p></details>
 <details><summary>Do my customers need the marsX app?</summary><p>Messages are delivered to customers on marsX. Customers need a marsX account to receive them.</p></details>
 <details><summary>How long does verification take?</summary><p>We will confirm timelines when onboarding opens. You can build and test in the sandbox meanwhile.</p></details>
@@ -155,7 +162,7 @@ footer a{display:block;color:var(--muted);text-decoration:none;margin:6px 0}foot
 <p><b>Security.</b> Data is encrypted in transit and access is restricted to authorised staff.</p></details>
 <details id="terms"><summary>Terms of Service</summary>
 <p><b>Eligibility.</b> marsX Business is only for registered businesses and their authorised representatives. Access starts after we approve your application.</p>
-<p><b>Free service.</b> The service is provided free of charge, as is and as available. We may change, limit or stop features with reasonable notice.</p>
+<p><b>Plans and charges.</b> The free plan is provided free of charge, as is and as available. Enterprise pricing is agreed with you in writing. The Pay as you go plan is charged as a yearly fee at the price shown on our pricing page for your country. We may change prices, limits or features with reasonable notice.</p>
 <p><b>Your account.</b> Keep API keys secret. You are responsible for all activity under your keys and must tell us at once if one is exposed.</p>
 <p><b>Your obligations.</b> Follow the Acceptable Use, Messaging and Verification policies and all applicable laws, including consent and data protection rules.</p>
 <p><b>Suspension.</b> We may suspend or end access for violations, abuse, or legal reasons.</p>
@@ -173,7 +180,7 @@ footer a{display:block;color:var(--muted);text-decoration:none;margin:6px 0}foot
 </main>
 
 <footer><div class="w fg"><div><a class="logo" href="#top" style="margin:0" aria-label="marsX"><span class="mxl" role="img" aria-label="marsX"></span></a><p>Secure messaging for businesses.<br>A Nexor Technology product.</p></div>
-<div><h4>Product</h4><a href="#products">Features</a><a href="#pricing">Free access</a><a href="#faq">FAQ</a></div>
+<div><h4>Product</h4><a href="#products">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
 <div><h4>Developers</h4><a href="#developers">API</a><a href="#security">Security</a></div>
 <div><h4>Company</h4><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#aup">Acceptable Use</a><a href="#policies">All policies</a></div></div>
 <div class="w" style="margin-top:24px">© 2026 Nexor Technology. All rights reserved.</div></footer>
@@ -203,6 +210,18 @@ fetch('https://marsx-business-api.sgursharn076.workers.dev/public/apply',{method
 .finally(function(){btn.disabled=false})};
 function od(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
 addEventListener('hashchange',od);od();
+</script>
+<script>
+(function(){var p=document.getElementById('price'),n=document.getElementById('pricenote');if(!p)return;
+// Yearly price by country. Edit these numbers to change what each country sees; any country not listed pays the USD price.
+var USD=['USD',10.99],EUR=['EUR',9.99],P={IN:['INR',1999],US:USD,GB:['GBP',8.99],CA:['CAD',14.99],AU:['AUD',16.99],NZ:['NZD',17.99],AE:['AED',39.99],SG:['SGD',14.99]};
+'DE FR IT ES NL BE AT IE PT FI GR LU SK SI EE LV LT MT CY HR'.split(' ').forEach(function(c){P[c]=EUR});
+function fmt(pr){try{return new Intl.NumberFormat('en',{style:'currency',currency:pr[0],maximumFractionDigits:pr[1]%1?2:0}).format(pr[1])}catch(e){return pr[0]+' '+pr[1]}}
+function set(cc){var pr=P[cc]||USD;p.textContent=fmt(pr);n.textContent=pr===USD&&cc!=='US'?'Billed in US dollars. Prices are shown in local currency where available.':'Price for your country, billed in '+pr[0]+'.'}
+var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+set(/^Asia\/(Calcutta|Kolkata)$/.test(tz)?'IN':'');
+fetch('/cdn-cgi/trace').then(function(r){return r.text()}).then(function(t){var m=t.match(/^loc=(\w+)/m);if(m)set(m[1])}).catch(function(){});
+})();
 </script>
 </body>
 </html>
