@@ -108,7 +108,7 @@ footer a{display:block;color:var(--muted);text-decoration:none;margin:6px 0}foot
 
 <section id="pricing"><div class="w"><h2>Simple pricing: start free, upgrade when you need more</h2><p class="sub">Verified business name, API access, webhooks and delivery reports come with every approved business. Stay on the free plan, or move to the yearly plan when you need to send more.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
-<div class="c"><h3>Free</h3><div class="pr">&#8377;0</div><ul><li>Verified business name and badge</li><li>OTP and messaging API with test and live keys</li><li>Webhooks, delivery reports and dashboard</li><li>Fair-use sending limits to protect customers from spam</li></ul><a class="btn" href="#contact">Request access</a></div>
+<div class="c"><h3>Free</h3><div class="pr"><span id="freeprice">&#8377;0</span></div><ul><li>Verified business name and badge</li><li>OTP and messaging API with test and live keys</li><li>Webhooks, delivery reports and dashboard</li><li>Fair-use sending limits to protect customers from spam</li></ul><a class="btn" href="#contact">Request access</a></div>
 <div class="c" style="border-color:var(--blue)"><h3>Pay as you go</h3><div class="pr"><span id="price">&#8377;1999</span> <span class="m" style="font:400 15px var(--body)">per year</span></div><p class="m" id="pricenote" style="margin:0">Shown in your local currency.</p><ul><li>Everything in Free, with higher sending limits</li><li>One simple yearly price, no per-message charges</li><li>Sandbox testing stays free</li></ul><a class="btn" href="#contact">Get started</a></div>
 <div class="c"><h3>Enterprise</h3><div class="pr">Custom</div><p class="m" style="margin:0">Pricing based on your volume.</p><ul><li>Everything in Pay as you go</li><li>Custom sending limits for high volume</li><li>Priority support and onboarding help</li><li>A dedicated contact for your team</li></ul><a class="btn" href="#contact">Contact us</a></div>
 </div></div></section>
@@ -212,12 +212,12 @@ function od(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagN
 addEventListener('hashchange',od);od();
 </script>
 <script>
-(function(){var p=document.getElementById('price'),n=document.getElementById('pricenote');if(!p)return;
+(function(){var p=document.getElementById('price'),n=document.getElementById('pricenote'),fp=document.getElementById('freeprice');if(!p)return;
 // Yearly price by country. Edit these numbers to change what each country sees; any country not listed pays the USD price.
 var USD=['USD',10.99],EUR=['EUR',9.99],P={IN:['INR',1999],US:USD,GB:['GBP',8.99],CA:['CAD',14.99],AU:['AUD',16.99],NZ:['NZD',17.99],AE:['AED',39.99],SG:['SGD',14.99]};
 'DE FR IT ES NL BE AT IE PT FI GR LU SK SI EE LV LT MT CY HR'.split(' ').forEach(function(c){P[c]=EUR});
 function fmt(pr){try{return new Intl.NumberFormat('en',{style:'currency',currency:pr[0],maximumFractionDigits:pr[1]%1?2:0}).format(pr[1])}catch(e){return pr[0]+' '+pr[1]}}
-function set(cc){var pr=P[cc]||USD;p.textContent=fmt(pr);n.textContent=pr===USD&&cc!=='US'?'Billed in US dollars. Prices are shown in local currency where available.':'Price for your country, billed in '+pr[0]+'.'}
+function set(cc){var pr=P[cc]||USD;p.textContent=fmt(pr);if(fp)fp.textContent=fmt([pr[0],0]);n.textContent=pr===USD&&cc!=='US'?'Billed in US dollars. Prices are shown in local currency where available.':'Price for your country, billed in '+pr[0]+'.'}
 var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 set(/^Asia\/(Calcutta|Kolkata)$/.test(tz)?'IN':'');
 fetch('/cdn-cgi/trace').then(function(r){return r.text()}).then(function(t){var m=t.match(/^loc=(\w+)/m);if(m)set(m[1])}).catch(function(){});
